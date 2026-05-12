@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+/* --- GLOBAL VARIABLES AND TYPOGRAPHY --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5f1e9;
+    font-family: "Inter", sans-serif;
+    overflow-x: hidden;
+}
+
+/* --- NAVIGATION BAR --- */
+
+nav {
+    min-height: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1rem;
+    background-color: #4A7055;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+button:disabled, select:disabled{
+    cursor: not-allowed !important;
+    background: gray;
+}
+
+.nav-main,
+.nav-links,
+.nav-actions,
+nav span {
+    display: flex;
+    align-items: center;
+}
+
+.nav-main {
+    min-width: 0;
+    flex: 1;
+    gap: 0.5rem;
+}
+
+.nav-links {
+    flex: 1;
+    justify-content: center;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.nav-actions {
+    flex-shrink: 0;
+}
+
+.nav-search {
+    flex: 0 1 320px;
+    min-width: 220px;
+}
+
+h1 {
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+.splash {
+    color: #B6BEAF;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 20px;
+}
+
+.nav-brand {
+    flex-shrink: 0;
+}
+
+.splash span {
+    color: #000;
+}
+
+a.splash, button.splash {
+    font-weight: 600;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    background: transparent;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+a.splash {
+    font-size: 16px;
+}
+
+button.splash {
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+a:hover, button:hover, select:hover {
+    cursor: pointer;
+}
+
+.current {
+    background-color: #627F61 !important;
+    color: #F3F0E9;
+}
+
+/* --- SEARCH BAR --- */
+
+.search {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #39523D;
+    padding: 10px 16px;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    width: 100%;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.search:focus {
+    outline: none;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(182, 190, 175, 0.4);
+}
+
+.search-button {
+    background: transparent;
+    border: none;
+    outline: none;
+    margin-left: -35px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-button img {
+  width: 20px;
+  height: 20px;
+  object-fit: cover;
+}
+
+.search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.search-results {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 35px;
+    list-style: none;
+    margin: 0;
+    padding: 4px 0;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    max-height: 320px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.search-results[hidden] {
+    display: none;
+}
+
+.search-results li {
+    list-style: none;
+}
+
+.search-result {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 14px;
+    text-decoration: none;
+    color: #2d3a30;
+    border-radius: 0;
+    transition: background-color 0.15s ease;
+}
+
+.search-result:hover {
+    background-color: #eef2ea;
+}
+
+.search-result-sci {
+    font-weight: 600;
+    font-style: italic;
+    font-size: 14px;
+}
+
+.search-result-local {
+    font-size: 12px;
+    color: #6a7a6c;
+}
+
+.search-result-empty {
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #6a7a6c;
+}
+
+.light-color {
+    color: #39523D8F;
+    font-weight: 600;
+}
+
+.bolded {
+    font-weight: 600;
+}
+
+.flex-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.flex-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+@media screen and (max-width: 1000px) {
+    .hideWhenSmall {
+        display: none;
+    }
+    button.splash {
+        display: block;
+    }
+}
+
+@media screen and (max-width: 760px) {
+    nav {
+        min-height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.55rem;
+        padding: 0.65rem 0.75rem;
+    }
+
+    .nav-main {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 0.35rem;
+        align-items: center;
+    }
+
+    .nav-links {
+        justify-content: flex-start;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-actions {
+        justify-content: flex-end;
+    }
+
+    .nav-search {
+        min-width: 0;
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .splash,
+    a.splash,
+    button.splash {
+        font-size: 14px;
+        padding: 8px 11px;
+    }
+
+    .nav-brand {
+        padding-left: 0;
+    }
+
+    .search {
+        min-width: 0;
+        height: 40px;
+        border-radius: 12px;
+    }
+
+    .search-button {
+        margin-left: -34px;
+    }
+
+    .search-results {
+        right: 0;
+    }
+}
+
+/* --- SHARED LEAFLET MAP LOOK --- */
+/* Sea-blue canvas behind the polygons (no basemap tiles in use). */
+.leaflet-container {
+    background: #b9d0db;
+}
+
+/* Polygon affordances + browser focus-ring suppression */
+.leaflet-interactive {
+    cursor: pointer;
+    transition: fill-opacity 0.15s ease;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.leaflet-interactive:focus,
+.leaflet-interactive:focus-visible,
+.leaflet-container svg path:focus {
+    outline: none;
+    outline-offset: 0;
+    box-shadow: none;
+}
+
+.leaflet-bar {
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Province name labels rendered as divIcons over the canvas */
+.province-label {
+    background: transparent;
+    border: none;
+    pointer-events: none;
+    text-align: center;
+    transform: translate(-50%, -50%);
+}
+
+.province-label span {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #1c3120;
+    text-shadow:
+        0 0 3px rgba(255, 255, 255, 0.95),
+        0 0 6px rgba(255, 255, 255, 0.85),
+        0 1px 2px rgba(255, 255, 255, 0.9);
+    white-space: nowrap;
+}

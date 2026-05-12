@@ -1,0 +1,27 @@
+# macOS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+
+# Logs
+*.log
+
+# Node (in case we add later)
+node_modules/
+
+# Environment files
+.env
+
+# Build folders (for future-proofing)
+dist/
+build/
+
+# Large data files
+data/
+
+# Database files
+*.sqlite*
+
+# Dataset
+philippine-json-maps/

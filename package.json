@@ -1,0 +1,41 @@
+{
+  "name": "herb8",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.ts",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "bun run server.ts",
+    "seed": "bun run scripts/seed.ts",
+    "seed:reset": "bun run scripts/seed.ts -- --reset",
+    "seed:list": "bun run scripts/seed.ts -- --list"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RakiRarufu/HERB8.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/RakiRarufu/HERB8/issues"
+  },
+  "homepage": "https://github.com/RakiRarufu/HERB8#readme",
+  "dependencies": {
+    "@types/geojson": "^7946.0.16",
+    "express": "^5.2.1",
+    "geojson": "^0.5.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/bun": "latest"
+  },
+  "private": true,
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

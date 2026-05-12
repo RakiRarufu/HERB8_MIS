@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>HERB8 | Contribute</title>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="styles/global.css" />
+        <link rel="stylesheet" href="styles/contribute.css?v=dropdown-polish" />
+        
+        <!-- Additional style here nlang-->
+        <style> 
+            #nav-placeholder { min-height: 4rem; }
+            .contribute-container { width: min(800px, calc(100% - 32px)); margin: 40px auto; }
+            .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+            textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: #fafaf8; }
+            
+            /* Tab styling */
+            .tabs {
+                display: flex;
+                gap: 10px;
+                margin-bottom: 20px;
+                padding: 6px;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                background: #f7f4ee;
+            }
+            .tab-button {
+                flex: 1;
+                padding: 11px 16px;
+                background: transparent;
+                border: none;
+                border-radius: 10px;
+                cursor: pointer;
+                font-size: 14px;
+                font-weight: 600;
+                color: #5f6f60;
+                transition: all 0.2s ease;
+            }
+            .tab-button.active {
+                background: var(--farmer-green-deep);
+                color: #f3f0e9;
+                box-shadow: 0 2px 8px rgba(60, 95, 66, 0.25);
+            }
+            .tab-button:hover:not(.active) {
+                background: #eef2ea;
+                color: var(--farmer-green-deep);
+            }
+            
+            .tab-content { display: none; }
+            .tab-content.active { display: block; }
+            
+            .search-autocomplete {
+                position: relative;
+                width: 100%;
+            }
+
+            .search-autocomplete input {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .search-results {
+                position: absolute;
+                top: calc(100% + 8px);
+                left: 0;
+                right: 0;
+                border: 1px solid #d7e0d8;
+                border-radius: 12px;
+                max-height: 260px;
+                overflow-y: auto;
+                background: #fffdf9;
+                box-shadow: 0 18px 34px rgba(28, 49, 32, 0.14);
+                list-style: none;
+                margin: 0;
+                padding: 6px;
+                z-index: 999;
+            }
+            
+            .search-result-item {
+                padding: 10px 12px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-size: 14px;
+                line-height: 1.35;
+                color: #334736;
+                transition: background 0.15s ease, color 0.15s ease;
+            }
+            
+            .search-result-item:hover {
+                background: #eaf2eb;
+                color: #2f5738;
+            }
+            
+            .search-result-item.selected {
+                background: #dfeee1;
+                color: #2f5738;
+            }
+            
+            .search-hint {
+                padding: 8px 10px;
+                background: #f7f4ee;
+                border: 1px solid #e8e4dc;
+                border-radius: 8px;
+                font-size: 12px;
+                color: #667463;
+                margin-top: 8px;
+            }
+        </style>
+    </head>
+    <body>
+
+        <!-- Navigation Bar -->
+        <div id="nav-placeholder"></div>
+        <div class="contribute-container">
+            <div class="container">
+
+                <!-- Form Header -->
+                <p class="title">Submit New Herb Data</p>
+                <div class="content">
+                    <h1>Herb Documentation Form</h1>
+                    
+                    <!-- Tab Buttons -->
+                    <div class="tabs">
+                        <button type="button" class="tab-button active" data-tab="add-herb">Add New Herb</button>
+                        <button type="button" class="tab-button" data-tab="add-location">Add Location to Existing</button>
+                        <button type="button" class="tab-button" data-tab="add-recipe">Add Recipe</button>
+                    </div>
+                    
+                    <!-- Tab 1: Add New Herb -->
+                    <div id="add-herb" class="tab-content active">
+                        <form id="contribute-form">
+                            <div class="form-grid">
+                                <label>Scientific Name <input type="text" id="sci-name" placeholder="e.g. Vitex negundo" required></label>
+                                <label>Family <input type="text" id="family" placeholder="e.g. Lamiaceae"></label>
+                                <label>Genus <input type="text" id="genus" placeholder="e.g. Vitex"></label>
+                                <label>Province 
+                                    <select id="js-prov-filter" style="width:100%"></select>
+                                </label>
+                                <label>Municipality 
+                                    <select id="js-muni-filter" style="width:100%" required disabled></select>
+                                </label>
+                            </div>
+                            <label>Local Names
+                                <div id="local-names-list" class="dynamic-list" data-list-type="local-names"></div>
+                            </label>
+                            <label>Plant Description
+                                <textarea id="plant-description" rows="4" placeholder="Describe the plant's appearance, traits, and identifying details..."></textarea>
+                            </label>
+                            <label>Propagation
+                                <textarea id="propagation" rows="4" placeholder="Describe how this herb is grown or propagated..."></textarea>
+                            </label>
+                            <label>Culinary Uses
+                                <textarea id="culinary-uses" rows="4" placeholder="Describe non-recipe culinary uses or preparation notes..."></textarea>
+                            </label>
+                            <div class="form-grid">
+                                <label>Image URL
+                                    <input type="url" id="image-url" placeholder="https://example.com/herb-image.jpg">
+                                </label>
+                                <label>Image Credit and Source
+                                    <input type="text" id="image-attribution" placeholder="Photographer, website, or source">
+                                </label>
+                            </div>
+                            <p id="contri-error"></p>
+                            <p id="contri-success"></p>
+                            <button type="submit">Submit for Validation</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Tab 2: Add Location to Existing -->
+                    <div id="add-location" class="tab-content">
+                        <form id="add-location-form">
+                            <div class="form-grid" style="grid-template-columns: 1fr;">
+                                <label>Search Herb by Name
+                                    <div class="search-autocomplete">
+                                        <input type="text" id="herb-search" placeholder="Search scientific or local name..." autocomplete="off">
+                                        <ul id="search-results" class="search-results" style="display:none;"></ul>
+                                    </div>
+                                    <div id="search-hint" class="search-hint" style="display:none;"></div>
+                                </label>
+                            </div>
+                            
+                            <!-- Hidden fields to store selected herb -->
+                            <input type="hidden" id="selected-species-id">
+                            
+                            <div id="herb-details" style="display:none;">
+                                <div class="form-grid">
+                                    <div>
+                                        <label>Scientific Name <input type="text" id="selected-sci-name" readonly style="background:#f5f5f5;"></label>
+                                    </div>
+                                    <div>
+                                        <label>Local Names <input type="text" id="selected-local-name" readonly style="background:#f5f5f5;"></label>
+                                    </div>
+                                    <div>
+                                        <label>Genus <input type="text" id="selected-genus" readonly style="background:#f5f5f5;"></label>
+                                    </div>
+                                    <div>
+                                        <label>Family <input type="text" id="selected-family" readonly style="background:#f5f5f5;"></label>
+                                    </div>
+                                </div>
+                                <label>Plant Description
+                                    <textarea id="selected-plant-description" rows="3" readonly style="background:#f5f5f5;"></textarea>
+                                </label>
+                                <label>Propagation
+                                    <textarea id="selected-propagation" rows="3" readonly style="background:#f5f5f5;"></textarea>
+                                </label>
+                                <label>Culinary Uses
+                                    <textarea id="selected-culinary-uses" rows="3" readonly style="background:#f5f5f5;"></textarea>
+                                </label>
+                            </div>
+                            
+                            <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+                                <label>Province 
+                                    <select id="js-prov-filter-location" style="width:100%"></select>
+                                </label>
+                                <label>Municipality 
+                                    <select id="js-muni-filter-location" style="width:100%" required disabled></select>
+                                </label>
+                            </div>
+                            
+                            <p id="location-error"></p>
+                            <p id="location-success"></p>
+                            <button type="submit" id="add-location-submit" disabled>Submit Location</button>
+                        </form>
+                    </div>
+
+                    <!-- Tab 3: Add Recipe -->
+                    <div id="add-recipe" class="tab-content">
+                    <form id="recipe-form">
+
+                        <label>Recipe Herbs
+                            <div id="selected-recipe-herbs" class="selected-herb-list"></div>
+                            <div class="search-autocomplete">
+                                <input
+                                    type="text"
+                                    id="recipe-herb-search"
+                                    placeholder="Search scientific or local name..."
+                                    autocomplete="off"
+                                >
+                                <ul id="recipe-search-results" class="search-results" style="display:none;"></ul>
+                            </div>
+                            <div id="recipe-search-hint" class="search-hint" style="display:none;"></div>
+                        </label>
+
+                        <div class="form-grid">
+                            <label>Recipe Title
+                                <input 
+                                    type="text" 
+                                    id="recipe-title"
+                                    placeholder="Enter recipe title" 
+                                    required
+                                >
+                            </label>
+                            <label>Recipe Image URL
+                                <input
+                                    type="url"
+                                    id="recipe-image-url"
+                                    placeholder="https://example.com/recipe.jpg"
+                                >
+                            </label>
+                            <label>Image Credit
+                                <input
+                                    type="text"
+                                    id="recipe-image-credit"
+                                    placeholder="Photographer or source"
+                                >
+                            </label>
+                        </div>
+
+                        <label>Recipe Creator(s)
+                            <div id="recipe-creators-list" class="dynamic-list" data-list-type="creators"></div>
+                        </label>
+
+                        <label>Ingredients
+                            <div id="recipe-ingredients-list" class="dynamic-list" data-list-type="ingredients"></div>
+                        </label>
+
+                        <label>Instructions
+                            <div id="recipe-steps-list" class="dynamic-list" data-list-type="steps"></div>
+                        </label>
+
+                        <p id="recipe-error"></p>
+                        <p id="recipe-success"></p>
+
+                        <button type="submit">Submit Recipe</button>
+
+                    </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+        <script type="module" src="js-files/nav.js"></script>
+        <script type="module" src="js-files/contribute.js?v=plant-profile"></script>
+    </body>
+</html>

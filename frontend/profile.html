@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>HERB8 | Profile</title>
+
+        <!-- Leaflet CSS -->
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+        <link rel="stylesheet" href="styles/profile.css?v=plant-profile" />
+        <link rel="stylesheet" href="styles/global.css" />
+    </head>
+    <body>
+
+        <!-- Navigation Bar -->
+        <div id="nav-placeholder"></div>
+
+        <!-- Content -->
+        <div class="main flex-row">
+
+            <!-- Left Section: Herb Identity -->
+            <div class="content profile-card">
+
+                <!-- Accent bar top -->
+                <div class="card-accent-bar"></div>
+
+                <!-- Herb Header -->
+                <div class="herb-header">
+                    <p class=".label">Scientific Name</p>
+                    <h2 id="herb-name">Loading...</h2> 
+                    <p class="common-name-display" id="common-name-display">
+                        <iconify-icon icon="mdi:leaf" class="leaf-icon"></iconify-icon>
+                    </p>
+                </div>
+
+                <!-- Image Section -->
+                <div class="image-container no-image" id="herb-image-container">
+                    <img id="herb-img" alt="Herb Image">
+                    <div class="image-loading" aria-hidden="true">
+                        <div class="image-loading-spinner"></div>
+                        <span>Loading image…</span>
+                    </div>
+                    <div class="image-fallback">
+                        <iconify-icon icon="mdi:leaf"></iconify-icon>
+                        <span>No image available</span>
+                    </div>
+                    <div class="image-overlay">
+                        <span class="overlay-label"></span>
+                    </div>
+                    <div class="image-attribution" id="herb-img-attribution"></div>
+                </div>
+
+                <!-- DEtails Section-->
+                <div class="grid">
+                    <div class="item">
+                        <p class="label">Local Names</p>
+                        <p id="common-name" class="value">-</p>
+                    </div>
+                    <div class="item">
+                        <p class="label">Family</p>
+                        <p id="family" class="value">-</p>
+                    </div>
+                    <div class="item">
+                        <p class="label">Genus</p>
+                        <p id="genus" class="value">-</p>
+                    </div>
+                    <div class="item">
+                        <p class="label">Sightings</p>
+                        <p class="value accent-value">0 locations</p>
+                    </div>
+                </div>
+
+                <a id="add-location-link" class="add-location-link" href="contribute.html?tab=add-location">
+                    Add Spotted Location
+                </a>
+
+            </div>
+            
+            <!-- Middle Section: Recipes -->
+            <div class="content profile-card">
+                <div id="display-recipe-list">
+                    <div class="card-accent-bar"></div>
+
+                    <section class="profile-uses-summary">
+                        <div class="recipe-section-header profile-uses-header">
+                            <div>
+                                <p class="label">Herb notes</p>
+                                <h2 class="name">Plant Profile</h2>
+                            </div>
+                        </div>
+
+                        <div class="profile-uses-grid">
+                            <div class="documented-use-section profile-use-card">
+                                <p class="documented-use-label">Plant Description</p>
+                                <p id="plant-description-profile" class="documented-use-text">No plant description available.</p>
+                            </div>
+                            <div class="documented-use-section profile-use-card">
+                                <p class="documented-use-label">Propagation</p>
+                                <p id="propagation-profile" class="documented-use-text">No propagation details available.</p>
+                            </div>
+                            <div class="documented-use-section profile-use-card">
+                                <p class="documented-use-label">Culinary Uses</p>
+                                <p id="culinary-uses-profile" class="documented-use-text">No culinary uses available.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="recipe-section-header">
+                        <div>
+                            <p class="label">Shared preparations</p>
+                            <h2 class="name">Recipes</h2>
+                        </div>
+                        <span id="recipe-count" class="recipe-count-pill">0 recipes</span>
+                    </div>
+
+                    <div id="recipe-list"></div>
+
+                    <a id="add-recipe-link" class="add-location-link" href="contribute.html?tab=add-recipe">
+                        Add Recipe
+                    </a>
+                </div>
+
+                <div id="display-recipe">
+                    <div class="card-accent-bar"></div>
+
+                    <button type="button" class="recipe-back-button" id="back-to-list">
+                        <iconify-icon icon="mdi:arrow-left"></iconify-icon>
+                        <span>Recipes</span>
+                    </button>
+                    
+                    <div class="herb-header recipe-detail-header">
+                        <p class="label">Recipe Name</p>
+                        <h2 id="recipe-name" class="name">Loading...</h2> 
+                        <p id="recipe-creators" class="recipe-meta"></p>
+                        <p id="recipe-herbs" class="recipe-meta"></p>
+                    </div>
+
+                    <div id="recipe-image-container" class="recipe-image-container" hidden>
+                        <img id="recipe-image" alt="">
+                        <p id="recipe-image-credit" class="image-attribution"></p>
+                    </div>
+
+                    <div class="documented-use-section">
+                        <p class="documented-use-label">Ingredients</p>
+                        <ul id="ingredients" class="recipe-detail-list"></ul>
+                    </div>
+
+                    <div class="documented-use-section">
+                        <p class="documented-use-label">Recipe Steps</p>
+                        <ol id="recipe-instructions" class="recipe-detail-list"></ol>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Section: Map & Sightings -->
+            <div class="content map-section">
+
+                <div class="map-header">
+                    <div class="map-title-row">
+                        <iconify-icon icon="mdi:map-marker-radius" class="map-icon"></iconify-icon>
+                        <p class="map-title">Distribution Map</p>
+                    </div>
+
+                    <span class="sighting-count-pill">0 sightings</span>
+                </div>
+
+                <div id="map" class="map-small"></div>
+
+                <!-- Sightings Section -->
+                <div class="sightings-section">
+                    <p class="sightings-title">Documented Sightings</p>
+                    <ol class="sightings-list"></ol>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Leaflet JS -->
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+        <script src="js-files/profile.js?v=plant-profile" type="module"></script>
+        <script type="module" src="js-files/nav.js"></script>
+    </body>
+</html>

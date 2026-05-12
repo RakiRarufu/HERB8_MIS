@@ -1,0 +1,380 @@
+/*we gotta label all of this lol*/
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5f1e9;
+    font-family: "Poppins", sans-serif;
+    overflow-x: hidden;
+}
+
+#map {
+    height: calc(100vh - 4rem);
+    width: 100%;
+}
+
+.map-small {
+    height: 200px !important;
+    width: 100% !important;
+    min-width: 0;
+}
+
+
+.legend {
+    background: white;
+    padding: 8px;
+    font-size: 12px;
+    line-height: 18px;
+    color: #555;
+}
+
+.legend i {
+    width: 18px;
+    height: 18px;
+    float: left;
+    margin-right: 8px;
+    opacity: 0.7;
+}
+
+/* Override leaflet styles */
+.leaflet-bar {
+    border: none !important;
+}
+
+.main {
+    margin: 40px;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    min-width: 0;
+
+    .content {
+        flex: 1;
+        min-width: 0;
+        padding: 2rem;
+        background-color: #ffffff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        border-radius: 10px
+    }
+}
+
+#results {
+    max-height: 100%;
+    overflow-y: scroll;
+    margin-bottom: 20px;
+}
+
+.list {
+    padding-left: 30px; 
+}
+
+
+#herb-name {
+    font-size: 26px;
+    font-weight: 600;
+    color: #39523D;
+}
+
+#insight-herb {
+    display: flex;
+    align-items: center;
+    align-content: center;
+    gap: 15px;
+    margin-bottom: -30px;
+}
+
+#sort-filter {
+    width: 200px;
+}
+
+.her-img {
+    width: 484px;
+    height: 365px;
+}
+
+.light-color {
+    color: #39523D8F;
+    font-weight: 600;
+}
+
+.bolded {
+    font-weight: 600;;
+}
+
+.sort {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-right: 20px;
+}
+
+.flex-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.flex-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    min-width: 0;
+}
+
+.gap40px {
+    gap: 40px;
+}
+
+hr {
+    margin-top: 10px;
+}
+
+.prov-distrib-ext {
+    gap: 20px;
+
+    .specie-count {
+        text-align: center;
+        font-weight: 600;
+
+        #tot-specie-num {
+            font-size: 50px;
+        }
+    }
+
+    .prov-distrib {
+        width: 80%;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        p {
+            text-align: center;
+            font-weight: 600;
+            min-width: 80px;
+        }
+
+        .flex-row {
+            gap: 10px;
+            font-size: 15px;
+            color: #39523DC9;
+        }
+    }
+}
+
+
+.outside-bar {
+    min-width: 170px;
+    width: 100%;
+    height: 30px;
+    background-color: #DBE2D2;
+    border-radius: 10px;
+    align-items: center;
+
+    .inside-bar {
+        height: 100%;
+        border-radius: 10px;
+    }
+
+    p {
+        position: relative;
+        color: #39523DC9;
+        font-size: 10px;
+        font-weight: 600;
+        right: -20px;
+    }    
+}
+
+.pad20px {
+    padding-top: 20px;
+}
+
+.muni-comp .flex-col {
+    justify-content: space-around;
+    width: 50%;
+}
+
+select {
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    padding-left: 15px;
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: medium;
+}
+
+.piechart {
+    height: 133px;
+    padding: 10px;
+    border-radius: 50%;
+    text-align: center;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    display: flex;
+}
+
+#error {
+    color: red;
+    font-style: italic;
+    font-size: small;
+    display: none;
+    margin-top: 10px;
+}
+
+.radio-prov, .sort-graph p {
+    color: #39523DC9;
+    font-weight: 600;
+    justify-content: flex-start;
+}
+
+.sort-graph {
+    position: relative;
+    width: 100%;
+
+    .single-sort {
+        text-align: center;
+        align-items: flex-end;
+
+        .flex-row {
+            align-items: last baseline;
+            gap: 5px;
+            width: fit-content;
+            height: 200px;
+        }
+
+        hr {
+            margin: 0;
+            padding: 0;
+            border: 1px solid #B1B698;
+        }
+    }
+}
+
+.vertical-bar {
+    width: 50px;
+    background-color: #D9D9D9;
+    cursor: pointer;
+    position: relative;
+}
+
+.vertical-bar p {
+    top: 50%;
+    
+    transform: translateY(-50%) rotate(-90deg);
+    transform-origin: left top;
+    font-size: small;
+    width: 150px;
+    text-align: start;
+
+    margin-left: 17px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.small-text {
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.topology-container {
+    margin-left: 20px;
+}
+
+@media (max-width: 1380px) {
+    .vertical-bar {
+        width: 30px;
+    }
+}
+
+@media (max-width: 1080px) {
+    .main {
+        margin: 24px auto;
+        width: min(100% - 24px, 760px);
+        gap: 24px;
+    }
+
+    .gap40px,
+    .main > .content > .flex-row,
+    .prov-distrib-ext,
+    .muni-comp {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .content {
+        width: 100%;
+    }
+
+    .prov-distrib-ext .prov-distrib {
+        width: 100%;
+    }
+
+    .prov-distrib-ext .prov-distrib .flex-row {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr) 54px;
+        align-items: center;
+    }
+
+    .outside-bar {
+        min-width: 0;
+    }
+
+    #sort-filter,
+    select {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .sort {
+        margin-right: 0;
+    }
+
+    .sort-graph {
+        justify-content: flex-start;
+        gap: 18px;
+        flex-wrap: wrap;
+        overflow-x: hidden;
+        padding-bottom: 6px;
+    }
+
+    .piechart {
+        margin-left: 0;
+    }
+
+    .vertical-bar {
+        width: 50px;
+    }
+}
+
+@media (max-width: 520px) {
+    .main .content {
+        padding: 1.25rem;
+    }
+
+    .prov-distrib-ext .specie-count #tot-specie-num {
+        font-size: 42px;
+    }
+
+    .prov-distrib-ext .prov-distrib .flex-row {
+        grid-template-columns: 60px minmax(0, 1fr) 44px;
+        gap: 8px;
+        font-size: 13px;
+    }
+
+    .prov-distrib-ext .prov-distrib p {
+        min-width: 0;
+    }
+
+    .map-small {
+        height: 300px !important;
+    }
+}
+

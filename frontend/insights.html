@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>HERB8 | Insights</title>
+
+        <!-- Leaflet CSS -->
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+        <link rel="stylesheet" href="styles/insights.css" />
+        <link rel="stylesheet" href="styles/global.css" />
+    </head>
+    <body>
+
+        <!-- Navigation Bar -->
+        <div id="nav-placeholder"></div>
+
+        <div class="main flex-col">
+            <div class="flex-row gap40px">
+                <div class="content">
+                    <p class="light-color" id="specie-summary">Species Summary</p>
+                    <hr>
+                    <div class="flex-row prov-distrib-ext pad20px">
+                        <div class="specie-count">
+                            <p id="tot-specie">Unique species</p>
+                            <p id="tot-specie-num">50</p>
+                        </div>
+                        <div class="prov-distrib">
+                            <p>Province Distribution</p>
+                            <div class="flex-row">
+                                <p>Leyte</p>
+                                <div class="outside-bar flex-row">
+                                    <div 
+                                        id="leyte-bar"
+                                        class="inside-bar" 
+                                        style="background-color: #1C3120"
+                                    ></div>
+                                </div>
+                                <p id="leyte-percentage">NA%</p>
+                            </div>
+                            <div class="flex-row">
+                                <p>Samar</p>
+                                <div class="outside-bar flex-row">
+                                    <div 
+                                        id="samar-bar"
+                                        class="inside-bar" 
+                                        style="background-color: #5F9267"
+                                    ></div>
+                                </div>
+                                <p id="samar-percentage">NA%</p>
+                            </div>
+                            <div class="flex-row">
+                                <p>Biliran</p>
+                                <div class="outside-bar flex-row">
+                                    <div 
+                                        id="biliran-bar"
+                                        class="inside-bar"
+                                        style="background-color: #8fbd8e"
+                                    ></div>
+                                </div>
+                                <p id="biliran-percentage">NA%</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="content muni-comp-container">
+                    <p class="light-color" id="muni-comp">Municipality Comparison</p>
+                    <hr>
+                    <p id="error"></p>
+                    <div class="flex-row muni-comp pad20px">
+                        <div class="flex-col">
+                            <select id="muni-a" style="background-color: #39523D;">
+                                <option value="">Municipality A</option>
+                            </select>
+                            <select id="muni-b" style="background-color: #5F9267;">
+                                <option value="">Municipality B</option>
+                            </select>
+                        </div>
+                        <div class="piechart"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+                <p class="light-color" id="analysis">Analysis</p>
+                <hr>
+
+                <div class="flex-row pad20px">
+                    <div class="sort">   
+                        <p class="light-color">Sort By:</p>
+                        <label>
+                            <input type="radio" name="sort" value="species" checked>
+                            Species
+                        </label>
+                        <label>
+                            <input type="radio" name="sort" value="genus">
+                            Genus
+                        </label>
+                        <label>
+                            <input type="radio" name="sort" value="family">
+                            Family
+                        </label>
+                        <select id="sort-filter" style="background-color: #39523D;">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <p class="small-text" id="analysis-desc">Displays the species count in comparison with the top 3 species in the region.</p>
+                        <div>
+                            <div class="sort-graph flex-row">
+                                <div class="single-sort">
+                                    <div class="flex-row">
+                                        <div class="vertical-bar" id="main-leyte" style="background-color: #7BA181;"><p></p></div>
+                                        <div class="vertical-bar" id="first-leyte"><p></p></div>
+                                        <div class="vertical-bar" id="second-leyte"><p></p></div>
+                                        <div class="vertical-bar" id="third-leyte"><p></p></div>
+                                    </div>
+                                    <hr>
+                                    <p>Leyte</p>
+                                </div>
+                                <div class="single-sort">
+                                    <div class="flex-row">
+                                        <div class="vertical-bar" id="main-samar" style="background-color: #7BA181;"><p></p></div>
+                                        <div class="vertical-bar" id="first-samar"><p></p></div>
+                                        <div class="vertical-bar" id="second-samar"><p></p></div>
+                                        <div class="vertical-bar" id="third-samar"><p></p></div>
+                                    </div>
+                                    <hr>
+                                    <p>Samar</p>
+                                </div>
+                                <div class="single-sort">
+                                    <div class="flex-row">
+                                        <div class="vertical-bar" id="main-biliran" style="background-color: #7BA181;"><p></p></div>
+                                        <div class="vertical-bar" id="first-biliran"><p></p></div>
+                                        <div class="vertical-bar" id="second-biliran"><p></p></div>
+                                        <div class="vertical-bar" id="third-biliran"><p></p></div>
+                                    </div>
+                                    <hr>
+                                    <p>Biliran</p>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topology-container">
+                        <p class="light-color">Topology</p>
+                        <p class="small-text">Display the species on inland and/or coastal municipalities</p>
+                        <div id="map" class="map-small pad20px"></div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Leaflet JS -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script type="module" src="js-files/insights.js"></script>
+        <script type="module" src="js-files/nav.js"></script>
+    </body>
+</html> 

@@ -1,0 +1,326 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f5f1e9;
+    font-family: "Inter", sans-serif;
+    overflow-x: hidden;
+}
+
+#map {
+    flex-grow: 1;
+    height: calc(100vh - 4rem);
+    width: 100%;
+    position: relative;
+    min-width: 0;
+}
+
+.map-small {
+    height: 242px !important;
+    width: 583px !important;
+}
+
+/* ----- MAP SIDEBAR ----- */
+.atlas-layout {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - 4rem);
+    position: relative;
+    overflow: hidden;
+}
+
+#sidebar {
+    background-color: #39523D;
+    color: #F3F0E9;
+    width: 350px;
+    flex-shrink: 0;
+    height: calc(100vh - 4rem);
+    transition: transform 0.4s cubic-bezier(0.075, 0.82, 0.165, 1);
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.5rem;
+    overflow-y: auto;
+
+    select {
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        font-weight: 500;
+        background-color: #D1DAC7;
+        width: 100%;
+    }
+
+    li {
+        a {
+            text-decoration: none;
+            color: #B6BEAF;
+        }
+    }
+}
+
+.sidebar-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #B6BEAF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.open-sidebar {
+    position: absolute;
+    top: 140px;
+    left: 10px;
+    z-index: 1001;
+    background: #39523D;
+    padding: 6px; 
+    padding-bottom: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.open-sidebar iconify-icon {
+    color: #F3F0E9; 
+}
+
+#sidebar.closed {
+    transform: translateX(-100%);
+    position: absolute;
+}
+
+#sidebar select {
+    background-color: #e6ecde;
+    color: #38563d;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+    margin-top: 5px;
+    appearance: none;
+}
+
+/* Sea-blue canvas + province labels live in global.css so every map page
+   inherits the same look. Page-specific tweaks would go here. */
+
+/* Legend */
+.legend.choropleth {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 10px 12px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    color: #39523d;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    border: none;
+}
+
+.legend.choropleth strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6a7a6c;
+    margin-bottom: 6px;
+}
+
+.legend.choropleth .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.legend.choropleth .legend-row:last-child {
+    margin-bottom: 0;
+}
+
+.legend.choropleth i {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+/* Page-specific Leaflet rules go here (currently none — shared map look
+   lives in global.css so every page that mounts a Leaflet map inherits it). */
+
+.main {
+    margin: 40px;
+    justify-content: space-between;
+    gap: 40px;
+
+    .content {
+        flex: 1;
+        padding: 2rem;
+        background-color: #ffffff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        border-radius: 10px
+    }
+}
+
+#results {
+    /* Container is the flex column; only the herb list inside scrolls,
+       so the "Herbs in <name>" heading stays pinned at the top. */
+    margin-bottom: 20px;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow: hidden;
+}
+
+#results h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #F3F0E9;
+    letter-spacing: 0.01em;
+    flex-shrink: 0;
+}
+
+#results-summary {
+    color: rgba(243, 240, 233, 0.75);
+    font-size: 13px;
+    line-height: 1.45;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 10px 12px;
+    flex-shrink: 0;
+}
+
+/*-----FOR HERBS FOUND DISPLAY-----*/
+#herb-list {
+    font-size: 15px;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    list-style-position: inside;
+}
+
+#herb-list li {
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 8px;
+    border-radius: 6px;
+    list-style: none;
+    transition: background 0.2s;
+}
+
+#herb-list li a {
+    display: inline-block;
+    height: 100%;
+    width: 100%;
+    padding: 10px;
+}
+
+#herb-list li:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.light-color {
+    color: #39523D8F;
+    font-weight: 600;
+}
+
+.bolded {
+    font-weight: 600;;
+}
+
+.flex-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.flex-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.outside-bar {
+    min-width: 170px;
+    width: 100%;
+    height: 30px;
+    background-color: #DBE2D2;
+    border-radius: 10px;
+    align-items: center;
+
+    .inside-bar {
+        height: 100%;
+        border-radius: 10px;
+    }
+
+    p {
+        position: relative;
+        color: #39523DC9;
+        font-size: 10px;
+        font-weight: 600;
+        right: -20px;
+    }
+}
+
+@media screen and (max-width: 1000px) {
+    .hideWhenSmall {
+        display: none;
+    }
+
+    .map-small {
+        width: 100% !important;
+    }
+
+    button.splash {
+        display: block;
+    }
+}
+
+@media screen and (max-width: 760px) {
+    .atlas-layout {
+        min-height: calc(100vh - 7.2rem);
+    }
+
+    #map {
+        height: calc(100vh - 7.2rem);
+        min-height: 620px;
+    }
+
+    #sidebar {
+        position: absolute;
+        inset: 0 auto 0 0;
+        z-index: 1000;
+        width: min(88vw, 350px);
+        height: 100%;
+        transform: translateX(-100%);
+        padding: 1rem;
+    }
+
+    #sidebar:not(.closed) {
+        transform: translateX(0);
+    }
+
+    #sidebar.closed {
+        position: absolute;
+    }
+
+    .open-sidebar {
+        display: block;
+        top: 0.85rem;
+        left: 0.85rem;
+    }
+
+    #sidebar:not(.closed) + #map + .open-sidebar {
+        display: none !important;
+    }
+}
+
+

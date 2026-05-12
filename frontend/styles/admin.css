@@ -1,0 +1,566 @@
+/* ===== ADMIN CONTAINER ===== */
+.admin-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px 60px;
+    overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+.admin-header-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px 28px;
+    border: 1px solid #e8e4dc;
+    box-shadow: 0 4px 12px rgba(28, 49, 32, 0.08);
+    margin-bottom: 28px;
+}
+
+.admin-header-card h1 {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #39523D;
+    margin-bottom: 4px;
+}
+
+.admin-header-card > p {
+    color: #6a7a6c;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* ===== STATUS TOAST ===== */
+.admin-status {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.admin-status.success {
+    display: block;
+    background: #e9f3ec;
+    color: #2f6b3e;
+    border: 1px solid #c3ddca;
+}
+
+.admin-status.error {
+    display: block;
+    background: #fdecea;
+    color: #a13b2f;
+    border: 1px solid #f5c6cb;
+}
+
+/* ===== SECTIONS ===== */
+.admin-section {
+    margin-bottom: 34px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #e8e4dc;
+}
+
+.section-header iconify-icon {
+    color: #4A7055;
+    flex-shrink: 0;
+}
+
+.section-header h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #39523D;
+    margin: 0;
+}
+
+/* ===== FILTER BAR ===== */
+.filter-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.filter-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.filter-field iconify-icon {
+    position: absolute;
+    left: 12px;
+    color: #9aa89d;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.filter-input {
+    width: 100%;
+    padding: 10px 14px 10px 36px;
+    border: 1px solid #dcd6c9;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    font-family: inherit;
+    font-size: 0.87rem;
+    color: #2d3a30;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filter-input::placeholder {
+    color: #b0b8b0;
+}
+
+.filter-input:focus {
+    outline: none;
+    border-color: #4A7055;
+    box-shadow: 0 0 0 3px rgba(74, 112, 85, 0.12);
+}
+
+/* ===== QUEUE GRID ===== */
+.queue-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.queue-panel {
+    background: #fff;
+    border: 1px solid #e8e4dc;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(28, 49, 32, 0.05);
+}
+
+.queue-panel h3 {
+    font-family: "Poppins", sans-serif;
+    color: #39523D;
+    margin: 0 0 14px 0;
+    font-size: 0.94rem;
+    font-weight: 600;
+}
+
+/* ===== EMPTY STATE ===== */
+.queue-empty {
+    color: #8a9a8c;
+    font-size: 0.86rem;
+    padding: 8px 0;
+    font-style: italic;
+}
+
+/* ===== SUBMISSION CARDS ===== */
+.submission-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #ece8df;
+    transition: box-shadow 0.15s ease;
+}
+
+.submission-card:last-child {
+    margin-bottom: 0;
+}
+
+.submission-card:hover {
+    box-shadow: 0 3px 10px rgba(28, 49, 32, 0.07);
+}
+
+/* ===== STATUS BADGE ===== */
+.status-badge {
+    font-size: 0.66rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    display: inline-block;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.status-badge.species {
+    background: #eef2ea;
+    color: #39523D;
+}
+
+.status-badge.occurrence {
+    background: #eef1f5;
+    color: #30465b;
+}
+
+.status-badge.recipe {
+    background: #f4efe5;
+    color: #725227;
+}
+
+/* ===== CARD CONTENT ===== */
+.scientific-name {
+    font-style: italic;
+    color: #2d4030;
+    margin: 10px 0 8px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+    margin: 10px 0;
+}
+
+.details-grid p {
+    margin: 0;
+    font-size: 0.83rem;
+    color: #4d5c50;
+    line-height: 1.55;
+}
+
+.uses-section {
+    background: #f9f8f5;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 10px 0;
+    border-left: 4px solid #4A7055;
+    font-size: 0.83rem;
+    color: #4e4e4e;
+    line-height: 1.55;
+    white-space: pre-line;
+}
+
+.recipe-review-list {
+    margin: 8px 0 0 1.1rem;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+}
+
+.recipe-review-list li {
+    padding-left: 2px;
+}
+
+/* ===== RECIPE PREVIEW MODAL ===== */
+.recipe-preview-dialog {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: min(720px, calc(100vw - 32px));
+    max-height: min(760px, calc(100vh - 32px));
+    padding: 0;
+    border: 1px solid #e8e4dc;
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(28, 49, 32, 0.24);
+    background: #fff;
+    color: #2d3a30;
+}
+
+.recipe-preview-dialog::backdrop {
+    background: rgba(23, 32, 25, 0.44);
+}
+
+.recipe-modal-shell {
+    display: flex;
+    flex-direction: column;
+    max-height: inherit;
+}
+
+.recipe-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 22px 14px;
+    border-bottom: 1px solid #ece8df;
+}
+
+.recipe-modal-header h2 {
+    margin: 10px 0 0;
+    color: #2d4030;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.2rem;
+    line-height: 1.25;
+}
+
+.modal-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: #f3f1ec;
+    color: #59675c;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background: #e8eee7;
+    color: #35573b;
+}
+
+.recipe-modal-body {
+    overflow: auto;
+    padding: 18px 22px;
+}
+
+.recipe-modal-image {
+    margin: 0 0 16px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f5f1e9;
+}
+
+.recipe-modal-image img {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+}
+
+.recipe-modal-image figcaption {
+    padding: 8px 12px;
+    color: #6a7a6c;
+    font-size: 0.78rem;
+}
+
+.recipe-modal-actions {
+    justify-content: flex-end;
+    margin: 0;
+    padding: 14px 22px 20px;
+    border-top: 1px solid #ece8df;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.action-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.btn-admin {
+    border: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.79rem;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.1s ease, opacity 0.2s ease, box-shadow 0.15s ease;
+}
+
+.btn-admin:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-admin:active {
+    transform: translateY(0);
+}
+
+.btn-post {
+    background: #4A7055;
+    color: #fff;
+}
+
+.btn-edit {
+    background: #dbe8dc;
+    color: #35573b;
+}
+
+.btn-remove {
+    background: #f4d9db;
+    color: #7c1f2b;
+}
+
+.btn-delete {
+    background: #6b2d2d;
+    color: #fff;
+}
+
+.btn-load-more {
+    width: 100%;
+    justify-content: center;
+    background: #e8eee7;
+    color: #35573b;
+    padding: 11px 16px;
+}
+
+/* ===== OCCURRENCE TOGGLE & LIST ===== */
+.occurrence-toggle {
+    width: 100%;
+    margin-top: 12px;
+    border: 1px solid #d7e0d8;
+    background: #f3f7f3;
+    color: #35573b;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.81rem;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s ease;
+}
+
+.occurrence-toggle:hover {
+    background: #e9f0ea;
+}
+
+.occurrence-list {
+    margin-top: 12px;
+    display: grid;
+    gap: 10px;
+}
+
+.occurrence-list[hidden] {
+    display: none;
+}
+
+.occurrence-list h4 {
+    margin: 0;
+    color: #30465b;
+    font-size: 0.81rem;
+    font-weight: 600;
+}
+
+.occurrence-item {
+    border: 1px solid #e7ebef;
+    border-radius: 10px;
+    padding: 12px;
+    background: #f8fafc;
+}
+
+.occurrence-item .details-grid {
+    margin: 0 0 4px 0;
+}
+
+.occurrence-item .action-group {
+    margin-top: 10px;
+}
+
+/* ===== INLINE EDIT FORM ===== */
+.inline-edit-form {
+    padding: 0;
+}
+
+.edit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    margin-bottom: 14px;
+}
+
+.edit-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: #39523D;
+}
+
+.edit-grid .span-2 {
+    grid-column: 1 / -1;
+}
+
+.edit-label-note {
+    font-weight: 400;
+    color: #8a9a8c;
+    font-size: 0.69rem;
+}
+
+.edit-grid input,
+.edit-grid textarea {
+    padding: 8px 10px;
+    border: 1px solid #d7ddd3;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.83rem;
+    color: #2d3a30;
+    background: #fdfdfc;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.edit-grid input:focus,
+.edit-grid textarea:focus {
+    outline: none;
+    border-color: #4A7055;
+    box-shadow: 0 0 0 2px rgba(74, 112, 85, 0.1);
+}
+
+.edit-grid textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.occurrence-edit-form .edit-grid {
+    grid-template-columns: 1fr 1fr;
+}
+
+/* ===== APPROVED SECTION ===== */
+#approved-queue .submission-card {
+    margin-bottom: 14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 980px) {
+    .queue-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-grid .span-2 {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .admin-container {
+        width: min(100% - 24px, 1100px);
+        margin: 24px auto;
+        padding: 0 0 40px;
+    }
+
+    .admin-header-card {
+        padding: 18px 16px;
+    }
+
+    .queue-panel {
+        padding: 14px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .submission-card,
+    .queue-panel,
+    .admin-header-card,
+    .filter-input {
+        min-width: 0;
+    }
+
+    .details-grid p,
+    .uses-section,
+    .scientific-name {
+        overflow-wrap: anywhere;
+    }
+}

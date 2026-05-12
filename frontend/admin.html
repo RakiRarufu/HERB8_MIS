@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HERB8 | Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/admin.css?v=plant-profile" />
+</head>
+<body>
+
+    <!--Navigation bar-->
+    <div id="nav-placeholder"></div>
+
+    <div class="admin-container">
+        <div class="admin-header-card">
+            <h1>Admin Dashboard</h1>
+            <p>Review pending submissions and manage the herbarium database.</p>
+            <p id="admin-status" class="admin-status" aria-live="polite"></p>
+        </div>
+
+        <section class="admin-section">
+            <div class="section-header">
+                <iconify-icon icon="mdi:clock-outline" width="22" height="22"></iconify-icon>
+                <h2>Pending Review</h2>
+            </div>
+            <div id="pending-queues"></div>
+        </section>
+
+        <section class="admin-section">
+            <div class="section-header">
+                <iconify-icon icon="mdi:database-check-outline" width="22" height="22"></iconify-icon>
+                <h2>Approved Database</h2>
+            </div>
+            <div class="filter-bar">
+                <div class="filter-field">
+                    <iconify-icon icon="mdi:magnify" width="16" height="16"></iconify-icon>
+                    <input type="search" id="approved-species-filter" class="filter-input" placeholder="Filter species by name, genus, or family&hellip;">
+                </div>
+                <div class="filter-field">
+                    <iconify-icon icon="mdi:magnify" width="16" height="16"></iconify-icon>
+                    <input type="search" id="approved-occurrence-filter" class="filter-input" placeholder="Filter occurrences by municipality&hellip;">
+                </div>
+            </div>
+            <div id="approved-queue"></div>
+        </section>
+    </div>
+
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script type="module" src="js-files/nav.js"></script>
+    <script type="module" src="js-files/admin.js?v=plant-profile"></script>
+</body>
+</html>
